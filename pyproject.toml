@@ -1,0 +1,70 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "svg-hush"
+dynamic = ["version"]
+description = "Make untrusted SVG files safe to host: strips scripts, event handlers, external references and other abusable features. Python bindings for Cloudflare's svg-hush."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+keywords = ["svg", "sanitizer", "xss", "security", "upload", "svg-hush"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Security",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Upstream = "https://github.com/cloudflare/svg-hush"
+
+[dependency-groups]
+dev = [
+    "maturin>=1.7,<2",
+    "pytest>=8",
+    "ruff>=0.6",
+    "ty>=1.0",
+]
+
+[tool.maturin]
+python-source = "python"
+module-name = "svg_hush._core"
+features = ["pyo3/extension-module"]
+# Ship the license of this project; svg-hush itself is MIT OR Apache-2.0.
+include = [{ path = "LICENSE", format = "sdist" }]
+
+[tool.uv]
+# Rebuild the extension when the Rust side changes.
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "Cargo.toml" },
+    { file = "Cargo.lock" },
+    { file = "src/**/*.rs" },
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]  # attack payloads read best on one line
+
+[tool.ty.src]
+include = ["python", "tests"]

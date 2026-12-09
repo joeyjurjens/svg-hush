@@ -1,0 +1,20 @@
+version: 2
+updates:
+  # A new release of Cloudflare's svg-hush (or of PyO3) arrives as a pull
+  # request, CI runs the full test suite against it, and merging plus tagging a
+  # release is all that is left. Cargo.lock is committed, so the PR is the only
+  # way the sanitizer changes.
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: daily
+
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
