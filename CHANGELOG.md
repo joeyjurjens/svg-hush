@@ -3,7 +3,7 @@
 Versions of these bindings are independent of the svg-hush crate they wrap. The
 crate version inside each release is listed here.
 
-## 0.1.0 - Unreleased
+## 0.1.0 - 2026-12-09
 
 First release. Wraps svg-hush 0.9.7.
 
