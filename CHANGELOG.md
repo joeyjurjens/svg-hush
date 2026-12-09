@@ -11,5 +11,5 @@ First release. Wraps svg-hush 0.9.7.
 - `data:` URL policy: `STANDARD_IMAGE_TYPES` by default, configurable per call.
 - Readable errors: `InvalidSvgError` (malformed XML, with line and column) and
   `NotSvgError` (XML that is not an SVG).
-- One `abi3` wheel per platform for CPython 3.10 and newer. The GIL is released
+- One `abi3` wheel per platform for CPython 3.11 and newer. The GIL is released
   while sanitizing.

@@ -9,7 +9,7 @@ description = "Make untrusted SVG files safe to host: strips scripts, event hand
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 keywords = ["svg", "sanitizer", "xss", "security", "upload", "svg-hush"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -58,7 +58,7 @@ addopts = "-ra --strict-markers"
 
 [tool.ruff]
 line-length = 88
-target-version = "py310"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]

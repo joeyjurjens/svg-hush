@@ -14,7 +14,7 @@ Python bindings for Cloudflare's [svg-hush](https://github.com/cloudflare/svg-hu
 pip install svg-hush
 ```
 
-One wheel per platform for every Python from 3.10. No Rust needed.
+One wheel per platform for every Python from 3.11. No Rust needed.
 
 ```python
 import svg_hush

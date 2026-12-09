@@ -12,8 +12,8 @@ name = "_core"
 crate-type = ["cdylib"]
 
 [dependencies]
-# One wheel per platform for every Python >= 3.10 (stable ABI).
-pyo3 = { version = "0.30.1", features = ["abi3-py310"] }
+# One wheel per platform for every Python >= 3.11 (stable ABI).
+pyo3 = { version = "0.30.1", features = ["abi3-py311"] }
 # The sanitizer itself. Dependabot opens a PR for every new release.
 svg-hush = "0.9.7"
 
