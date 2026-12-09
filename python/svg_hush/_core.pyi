@@ -1,0 +1,3 @@
+__version__: str
+
+def sanitize(data: bytes, allowed_data_url_types: list[str]) -> bytes: ...
